@@ -1,0 +1,20 @@
+<table border="1" cellpadding="10" cellspacing="0">
+  <thead>
+    <tr>
+      <td>id</td>
+      <td>content</td>
+      <td>Date</td>
+    </tr>
+  </thead>
+  <tbody>
+    {% for todo in todos %}
+    <tr>
+      <td>{{ todo.id }}</td>
+      <td>{{ todo.content }}</td>
+      <td>{{ todo.date_created }}</td>
+    </tr>
+    {% endfor %}
+
+  </tbody>
+
+</table>

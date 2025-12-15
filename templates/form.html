@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo App</title>
+</head>
+<body>
+
+<h2>Add Todo</h2>
+
+<form method="POST">
+    Name: <input type="text" name="name" required><br><br>
+    Email: <input type="email" name="email" required><br><br>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<h2>Todo List</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for todo in todos %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ todo.name }}</td>
+        <td>{{ todo.email }}</td>
+        <td>
+            <a href="{{ url_for('edit', id=todo.id) }}">Edit</a> |
+            <a href="{{ url_for('delete', id=todo.id) }}"
+               onclick="return confirm('Delete this item?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
